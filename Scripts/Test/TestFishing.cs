@@ -139,8 +139,8 @@ public sealed partial class TestFishing : Node
 
         // ---- 2c. 蓄力中点右上角「菜单」：先取消抛竿再打开菜单（等同先按右键）----
         Check("前置：蓄力中（Fishing）", _stage.Phase == Main.MainStage.GamePhase.Fishing);
-        var menuBtn = _stage.GetNodeOrNull<Button>("UI/Hud/MenuUi/MenuButton");
-        var menuPanel = _stage.GetNodeOrNull<Control>("UI/Hud/MenuUi/MenuPanel");
+        var menuBtn = _stage.GetNodeOrNull<Button>("MenuLayer/MenuUi/MenuButton");
+        var menuPanel = _stage.GetNodeOrNull<Control>("MenuLayer/MenuUi/MenuPanel");
         if (menuBtn != null) menuBtn.EmitSignal(BaseButton.SignalName.Pressed);
         Check("点「菜单」：菜单已打开", menuPanel != null && menuPanel.Visible);
         Check("点「菜单」：先取消抛竿（蓄力条关 + 退回 Ready）",

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Godot;
 using SaleFish.Fishing;
 using SaleFish.Localization;
@@ -114,10 +114,10 @@ public sealed partial class TestLocalization : Node
         SaleFish.Save.SaveManager.InFreeMove = false;
         var stage = ResourceLoader.Load<PackedScene>("res://Scenes/MainStage.tscn").Instantiate<MainStage>();
         AddChild(stage);
-        var menuButton = stage.GetNode<Button>("UI/Hud/MenuUi/MenuButton");
+        var menuButton = stage.GetNode<Button>("MenuLayer/MenuUi/MenuButton");
         var exitFish = stage.FindChild("ExitFishingButton", recursive: true, owned: false) as Button;
-        var nameLabel = stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/LeftPage/NameRow/NameText");
-        var pageLabel = stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/PageLabel");
+        var nameLabel = stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/LeftPage/NameRow/NameText");
+        var pageLabel = stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/PageLabel");
         var status = stage.GetNode<Label>("UI/Hud/Status");
         Check("集成前置：菜单按钮/退出钓鱼按钮存在", menuButton != null && exitFish != null);
         Localizer.SetLanguage("zh");

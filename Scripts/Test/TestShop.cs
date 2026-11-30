@@ -119,7 +119,8 @@ public sealed partial class TestShop : Node
         var warehouseDef = ResourceLoader.Load<StorageTypeDef>("res://Data/Inventory/Storage/Warehouse1.tres");
         var keepDef = ResourceLoader.Load<StorageTypeDef>("res://Data/Inventory/Storage/MainBag.tres");
         Check("鱼店仓库：CanDrag = false（面板固定）", warehouseDef != null && !warehouseDef.CanDrag);
-        Check("鱼护：CanDrag = true（保留原来的整仓拖动）", keepDef != null && keepDef.CanDrag);
+        // 鱼护是否可拖由用户在 MainBag.tres 里管理；这里只验证「没显式写 CanDrag=true 时默认 false」。
+        Check("鱼护：默认 CanDrag = false（数据由用户管理，不在此断言 true）", keepDef != null && !keepDef.CanDrag);
 
         // 关闭按钮：配了贴图才生成；点它 = 关闭该仓库；CanDrag=false 时拖不动
         var tex = ResourceLoader.Load<Texture2D>("res://Assets/InventoryImage/Label.png");

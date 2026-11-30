@@ -267,7 +267,7 @@ public sealed partial class MainStage : Node2D
         HookWarehouseButtons();   // 场景里的仓库按钮组件：状态栏订阅其开/关/拖拽事件
 
         BuildUi();
-        _menuUi = GetNodeOrNull<MenuUi>("UI/Hud/MenuUi/MenuPanel");
+        _menuUi = GetNodeOrNull<MenuUi>("MenuLayer/MenuUi/MenuPanel");
         if (_menuUi != null)
             _menuUi.Opened += CancelCharging;   // 蓄力中点右上角菜单：先取消抛竿（等同先按右键）再弹菜单
         HeldItemController.Instance.HeldChanged += OnHeldChanged;

@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using SaleFish.Fishing;
 using SaleFish.Inventory;
 using SaleFish.Main;
@@ -64,24 +64,24 @@ public sealed partial class TestMenuUi : Node
             .Instantiate<MainStage>();
         AddChild(_stage);
 
-        _menuButton = _stage.GetNode<Button>("UI/Hud/MenuUi/MenuButton");
-        _menu = _stage.GetNode<MenuUi>("UI/Hud/MenuUi/MenuPanel");
-        _continueButton = _stage.GetNode<Button>("UI/Hud/MenuUi/MenuPanel/Center/Book/MenuButtons/ContinueButton");
-        _settingsBtn = _stage.GetNode<Button>("UI/Hud/MenuUi/MenuPanel/Center/Book/MenuButtons/SettingsButton");
-        _quitBtn = _stage.GetNode<Button>("UI/Hud/MenuUi/MenuPanel/Center/Book/MenuButtons/QuitButton");
-        _prev = _stage.GetNode<Button>("UI/Hud/MenuUi/MenuPanel/Center/Book/PrevButton");
-        _next = _stage.GetNode<Button>("UI/Hud/MenuUi/MenuPanel/Center/Book/NextButton");
-        _left = _stage.GetNode<TextureRect>("UI/Hud/MenuUi/MenuPanel/Center/Book/LeftPage/FishBadge/FishImage");
-        _right = _stage.GetNode<TextureRect>("UI/Hud/MenuUi/MenuPanel/Center/Book/RightPage/FishBadge/FishImage");
-        _leftName = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/LeftPage/NameRow/NameText");
-        _rightName = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/RightPage/NameRow/NameText");
-        _leftPrice = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/LeftPage/PriceRow/HBoxContainer/PriceText");
-        _rightPrice = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/RightPage/PriceRow/HBoxContainer/PriceText");
-        _leftSize = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/LeftPage/SizeRow/HBoxContainer/SizeText");
-        _rightSize = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/RightPage/SizeRow/HBoxContainer/SizeText");
-        _leftDepth = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/LeftPage/DeapthRow/HBoxContainer/DeapthText");
-        _rightDepth = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/RightPage/DeapthRow/HBoxContainer/DeapthText");
-        _pageLabel = _stage.GetNode<Label>("UI/Hud/MenuUi/MenuPanel/Center/Book/PageLabel");
+        _menuButton = _stage.GetNode<Button>("MenuLayer/MenuUi/MenuButton");
+        _menu = _stage.GetNode<MenuUi>("MenuLayer/MenuUi/MenuPanel");
+        _continueButton = _stage.GetNode<Button>("MenuLayer/MenuUi/MenuPanel/Center/Book/MenuButtons/ContinueButton");
+        _settingsBtn = _stage.GetNode<Button>("MenuLayer/MenuUi/MenuPanel/Center/Book/MenuButtons/SettingsButton");
+        _quitBtn = _stage.GetNode<Button>("MenuLayer/MenuUi/MenuPanel/Center/Book/MenuButtons/QuitButton");
+        _prev = _stage.GetNode<Button>("MenuLayer/MenuUi/MenuPanel/Center/Book/PrevButton");
+        _next = _stage.GetNode<Button>("MenuLayer/MenuUi/MenuPanel/Center/Book/NextButton");
+        _left = _stage.GetNode<TextureRect>("MenuLayer/MenuUi/MenuPanel/Center/Book/LeftPage/FishBadge/FishImage");
+        _right = _stage.GetNode<TextureRect>("MenuLayer/MenuUi/MenuPanel/Center/Book/RightPage/FishBadge/FishImage");
+        _leftName = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/LeftPage/NameRow/NameText");
+        _rightName = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/RightPage/NameRow/NameText");
+        _leftPrice = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/LeftPage/PriceRow/HBoxContainer/PriceText");
+        _rightPrice = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/RightPage/PriceRow/HBoxContainer/PriceText");
+        _leftSize = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/LeftPage/SizeRow/HBoxContainer/SizeText");
+        _rightSize = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/RightPage/SizeRow/HBoxContainer/SizeText");
+        _leftDepth = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/LeftPage/DeapthRow/HBoxContainer/DeapthText");
+        _rightDepth = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/RightPage/DeapthRow/HBoxContainer/DeapthText");
+        _pageLabel = _stage.GetNode<Label>("MenuLayer/MenuUi/MenuPanel/Center/Book/PageLabel");
 
         // 等两帧让容器布局稳定（布局断言在此之后才有的；逻辑断言不依赖）
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -193,8 +193,8 @@ public sealed partial class TestMenuUi : Node
         Press(_settingsBtn);
         Check("「设置」按钮：打开设置弹窗（页码不动）", _menu.IsSettingsOpen && _menu.CurrentPage == 0);
         Check("设置弹窗：复用 SettingsUi prefab（语言下拉挂载）",
-            _stage.GetNodeOrNull<OptionButton>("UI/Hud/MenuUi/MenuPanel/SettingsPanel/SettingsCenter/SettingsBox/VBox/SettingsUi/LanguageOption") != null);
-        Press(_stage.GetNode<Button>("UI/Hud/MenuUi/MenuPanel/SettingsPanel/SettingsCenter/SettingsBox/VBox/CloseButton"));
+            _stage.GetNodeOrNull<OptionButton>("MenuLayer/MenuUi/MenuPanel/SettingsPanel/SettingsCenter/SettingsBox/VBox/SettingsUi/LanguageOption") != null);
+        Press(_stage.GetNode<Button>("MenuLayer/MenuUi/MenuPanel/SettingsPanel/SettingsCenter/SettingsBox/VBox/CloseButton"));
         Check("设置弹窗：面板内关闭按钮关闭", !_menu.IsSettingsOpen);
 
         // ---- 6. 「继续游戏」关闭；重开内容保留 ----

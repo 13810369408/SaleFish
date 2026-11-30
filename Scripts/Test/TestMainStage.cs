@@ -45,6 +45,11 @@ public sealed partial class TestMainStage : Node
         // 存量用例从「准备钓鱼」起步（等价「读了一个当时坐在椅子上的存档」），与新开局区分开。
         SaveManager.InFreeMove = false;
 
+        // 测试环境：临时把鱼护（MainBag）设为可拖，用于覆盖「整仓拖拽」功能。只改内存、不写 .tres，
+        // 真实数据是否可拖由用户自己在 .tres 里管理（本测试不依赖它）。
+        if (ResourceLoader.Load<StorageTypeDef>("res://Data/Inventory/Storage/MainBag.tres") is { } keepBag)
+            keepBag.CanDrag = true;
+
         _stage = ResourceLoader.Load<PackedScene>("res://Scenes/MainStage.tscn")
             .Instantiate<Main.MainStage>();
         AddChild(_stage);

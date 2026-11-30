@@ -56,7 +56,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("6_8ie50")
 
 [node name="WarehouseAnchor" type="Marker2D" parent="." unique_id=827364512]
-position = Vector2(-364, -254)
+position = Vector2(-422, -50)
 
 [node name="FishKeep" type="Sprite2D" parent="." unique_id=436649623]
 position = Vector2(45, 94)
@@ -203,11 +203,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MenuUi" parent="UI/Hud" unique_id=1439060888 instance=ExtResource("19_menuui")]
-layout_mode = 1
-
 [node name="SitFishTooltip" parent="UI/Hud" unique_id=1358873781 instance=ExtResource("22_sittip")]
 anchors_preset = 0
 
 [node name="ShopUi" parent="UI/Hud" unique_id=1724617469 instance=ExtResource("32_shopui")]
+layout_mode = 1
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="MenuUi" parent="MenuLayer" unique_id=1439060888 instance=ExtResource("19_menuui")]
 layout_mode = 1

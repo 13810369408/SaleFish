@@ -12,7 +12,6 @@ Id = 2001
 DisplayName = "鱼护"
 CellSize = 84
 ValidPattern = PackedStringArray("xxxxxxxx", "xxxxxxxx", "xxxxxxxx", "xxxxxxxx", "xxxxxxxx")
-CanDrag = true
 BackgroundTexture = ExtResource("1_b4wri")
 BackgroundTextureSize = Vector2(10, 8)
 BackgroundTextureOffset = Vector2(0.036, -0.393)
