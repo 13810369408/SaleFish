@@ -35,6 +35,7 @@ public sealed partial class TestTooltip : Node
         Check("每个触发器都有本地化 key", triggers.All(t => !string.IsNullOrEmpty(t.TooltipKey)));
         Check("触发器铺满所在行（FullRect 锚点）",
             triggers.All(t => t.AnchorLeft == 0f && t.AnchorTop == 0f && t.AnchorRight == 1f && t.AnchorBottom == 1f));
+        Check("所有触发器可见（visible=true，不可见的 Control 不参与鼠标拾取）", triggers.All(t => t.Visible));
         Check("NameRow / FishBadge 不挂 tooltip",
             root.GetNodeOrNull("MenuPanel/Center/Book/LeftPage/NameRow/TooltipTrigger") == null
             && root.GetNodeOrNull("MenuPanel/Center/Book/LeftPage/FishBadge/TooltipTrigger") == null);

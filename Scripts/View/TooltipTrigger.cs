@@ -79,7 +79,21 @@ public sealed partial class TooltipTrigger : Control
         if (_tooltip == null) return;
 
         _tooltip.SetText(Localizer.T(TooltipKey));
+        _tooltip.Visible = true;
+        UpdateTooltipPosition();
+    }
 
+    /// <summary>tooltip 显示期间每帧跟随鼠标（保持 <see cref="CursorOffset"/> 偏移并 clamp 在视口内）。</summary>
+    public override void _Process(double delta)
+    {
+        if (_tooltip != null && GodotObject.IsInstanceValid(_tooltip) && _tooltip.Visible)
+            UpdateTooltipPosition();
+    }
+
+    /// <summary>把 tooltip 定位到鼠标附近（顶层 Control 本地坐标 + CursorOffset，clamp 到视口内）。</summary>
+    private void UpdateTooltipPosition()
+    {
+        if (_tooltip == null) return;
         var host = FindTopControl();
         var local = host != null
             ? host.GetGlobalTransformWithCanvas().AffineInverse() * GetGlobalMousePosition()
@@ -90,7 +104,6 @@ public sealed partial class TooltipTrigger : Control
         pos.X = Mathf.Clamp(pos.X, 0f, Mathf.Max(0f, viewportSize.X - size.X));
         pos.Y = Mathf.Clamp(pos.Y, 0f, Mathf.Max(0f, viewportSize.Y - size.Y));
         _tooltip.Position = pos;
-        _tooltip.Visible = true;
     }
 
     private void HideTooltip()
