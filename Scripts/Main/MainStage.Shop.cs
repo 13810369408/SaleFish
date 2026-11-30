@@ -81,6 +81,7 @@ public sealed partial class MainStage
         if (_shopUi != null)
         {
             _shopUi.StartSellPressed += OnStartSellPressed;
+            _shopUi.PutAllPressed += PutAllIntoWarehouse;
             _shopUi.ConfirmAccepted += OnSellConfirmed;
             _shopUi.ResultClosed += OnSellResultClosed;
         }
@@ -177,6 +178,55 @@ public sealed partial class MainStage
 
     /// <summary>仓库内容变化时（拿起/放下/钓上等）如果价格板开着，就重建行（已填价格存在 SaveManager 里不会丢）。</summary>
     private void RefreshPriceBoardIfOpen() => _shopUi?.RefreshPriceBoard(BuildPriceRows());
+
+    // ---- 「一键放入」：把鱼护里的鱼自动搬进仓库 ----
+
+    /// <summary>「一键放入」按钮：把鱼护里的鱼逐个（不旋转、逐行找空位）搬进仓库，搬不动的留在鱼护；
+    /// 某条鱼放不下不会中断后续鱼（大鱼放不下、后面小鱼仍会尝试）。完成后重绘两个面板并刷新价格板。</summary>
+    private void PutAllIntoWarehouse()
+    {
+        if (_shopWarehouse?.View is not { } wv || !IsInstanceValid(wv)) return;
+        if (FishKeepButton?.View is not { } kv || !IsInstanceValid(kv)) return;
+
+        AutoPlaceFromKeep(kv.Inventory, wv.Inventory);
+
+        wv.QueueRedraw();
+        kv.QueueRedraw();
+        RefreshPriceBoardIfOpen();
+        _status.Text = Localizer.T("shop.put_all.done");
+    }
+
+    /// <summary>把 keep 里的物品逐个（不旋转、逐行找空位）搬进 warehouse；搬不动的留在 keep。返回成功搬入的条数。</summary>
+    internal static int AutoPlaceFromKeep(SpatialInventory keep, SpatialInventory warehouse)
+    {
+        var moved = 0;
+        foreach (var item in keep.PlacedItems.ToList())   // 快照：移除会改集合
+        {
+            if (TryPlaceEmpty(warehouse, item))
+            {
+                keep.RemoveItem(item);
+                moved++;
+            }
+        }
+        return moved;
+    }
+
+    /// <summary>在不旋转的前提下，按「从上到下、每行从左到右」找第一个空格子放进去；找不到返回 false（不做任何改动）。</summary>
+    private static bool TryPlaceEmpty(SpatialInventory warehouse, InventoryItem item)
+    {
+        var size = warehouse.Size;
+        for (var y = 0; y < size.Y; y++)
+        for (var x = 0; x < size.X; x++)
+        {
+            var anchor = new Vector2I(x, y);
+            if (warehouse.GetPlaceOutcome(item.Shape, anchor) == PlaceOutcome.Success)
+            {
+                warehouse.TryPlace(item, anchor);
+                return true;
+            }
+        }
+        return false;
+    }
 
     /// <summary>价格面板的行：仓库里出现过的每种鱼一行（含图鉴历史最高成交价）。</summary>
     private List<ShopUi.PriceRow> BuildPriceRows()

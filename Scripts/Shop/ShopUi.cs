@@ -54,6 +54,8 @@ public sealed partial class ShopUi : Control
 
     /// <summary>点价格板下方的「开始开店」（开始卖鱼）。</summary>
     public event Action? StartSellPressed;
+    /// <summary>点价格板的「一键放入」（把鱼护里的鱼自动搬进仓库）。</summary>
+    public event Action? PutAllPressed;
     /// <summary>价格板被关闭（宿主可据此刷新状态栏）。</summary>
     public event Action? PriceBoardClosed;
     /// <summary>结算面板点「结束」。</summary>
@@ -91,6 +93,8 @@ public sealed partial class ShopUi : Control
 
         // 价格板下方的按钮 = 「开始开店」（开始卖鱼）：准备开店阶段玩家不能关页面，只能定价后点它开卖。
         GetNode<Button>("PricePanel/VBox/StartShopButton").Pressed += () => StartSellPressed?.Invoke();
+        // 「一键放入」：把鱼护里的鱼自动搬进仓库。
+        GetNode<Button>("PricePanel/VBox/PutAllButton").Pressed += () => PutAllPressed?.Invoke();
         GetNode<Button>("ResultPanel/VBox/DetailButton").Pressed += ToggleDetail;
         GetNode<Button>("ResultPanel/VBox/CloseButton").Pressed += () => ResultClosed?.Invoke();
 

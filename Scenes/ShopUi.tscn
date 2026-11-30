@@ -18,7 +18,7 @@ CellSize = 60
 position = Vector2(84, 53)
 
 [node name="KeepNetAnchor" type="Marker2D" parent="." unique_id=553803339]
-position = Vector2(1244, 643)
+position = Vector2(1217, 643)
 
 [node name="PricePanel" type="Panel" parent="." unique_id=1627514603]
 layout_mode = 1
@@ -77,6 +77,16 @@ text = "开始开店"
 [node name="LocalizedText" type="Node" parent="PricePanel/VBox/StartShopButton" unique_id=1059668450]
 script = ExtResource("2_loc")
 LocalizationKey = "shop.start_open"
+
+[node name="PutAllButton" type="Button" parent="PricePanel/VBox" unique_id=774599201]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "一键放入"
+
+[node name="LocalizedText" type="Node" parent="PricePanel/VBox/PutAllButton" unique_id=216184238]
+script = ExtResource("2_loc")
+LocalizationKey = "shop.put_all"
 
 [node name="ResultPanel" type="Panel" parent="." unique_id=1877250324]
 visible = false

@@ -30,6 +30,7 @@ public sealed partial class TestShop : Node
     {
         TestSellServiceRules();
         TestStorageOptions();
+        TestAutoPlace();
         TestShopFlow();
         SaveService.Delete(_slot);
         SaveManager.DetachActiveSlot();
@@ -160,6 +161,32 @@ public sealed partial class TestShop : Node
         view2?.Hide();
         host2.QueueFree();
         Check("配置项测试后没有残留打开中的仓库", WarehouseRegistry.OpenCount == 0);
+    }
+
+    /// <summary>「一键放入」核心算法：不旋转、逐行找空位；某条鱼放不下不中断后面的鱼。</summary>
+    private void TestAutoPlace()
+    {
+        // 3×3 仓库：先用 2×2 占左上，再用 4 个 1×1 占满，只留 (2,2) 一个空位（放不下 2×2）。
+        var wh = new SpatialInventory(StorageSpace.FromPattern(["###", "###", "###"]));
+        wh.TryPlace(new InventoryItem(PlacementShape.Rectangle(2, 2)), Vector2I.Zero);
+        wh.TryPlace(new InventoryItem(PlacementShape.Rectangle(1, 1)), new Vector2I(2, 0));
+        wh.TryPlace(new InventoryItem(PlacementShape.Rectangle(1, 1)), new Vector2I(2, 1));
+        wh.TryPlace(new InventoryItem(PlacementShape.Rectangle(1, 1)), new Vector2I(0, 2));
+        wh.TryPlace(new InventoryItem(PlacementShape.Rectangle(1, 1)), new Vector2I(1, 2));
+        Check("一键放入前置：仓库只剩 (2,2) 一个空位", wh.GetItemAt(new Vector2I(2, 2)) == null);
+
+        // 鱼护：大鱼(2×2)在前、小鱼(1×1)在后。
+        var keep = new SpatialInventory(StorageSpace.FromPattern(["###", "###", "###"]));
+        var big = new InventoryItem(PlacementShape.Rectangle(2, 2));
+        var small = new InventoryItem(PlacementShape.Rectangle(1, 1));
+        keep.TryPlace(big, Vector2I.Zero);
+        keep.TryPlace(small, new Vector2I(2, 0));
+
+        var moved = Main.MainStage.AutoPlaceFromKeep(keep, wh);
+        Check("一键放入：大鱼放不下保持、小鱼照常放入（moved=1）", moved == 1);
+        Check("一键放入：小鱼进了仓库 (2,2)", wh.GetItemAt(new Vector2I(2, 2)) == small);
+        Check("一键放入：大鱼仍留在鱼护", keep.PlacedItems.Contains(big));
+        Check("一键放入：小鱼已离开鱼护", !keep.PlacedItems.Contains(small));
     }
 
     // ---------- 3. 主关卡端到端 ----------
