@@ -1,4 +1,4 @@
-﻿keys,zh,en
+keys,zh,en
 menu.button.menu,菜单,Menu
 menu.button.resume,继续游戏,Resume
 menu.button.home,图鉴首页,Home
@@ -79,7 +79,7 @@ shop.sold.done,卖鱼完成，收入 {0} 金币,Finished selling: +{0} gold
 shop.start_open,开始开店,Start Selling
 shop.put_all,一键放入,Put All In
 shop.put_all.done,已自动放入鱼护中的鱼,Put all fish into the warehouse
-encyclopedia.tooltip.size,鱼的体型大小,Fish size
+encyclopedia.tooltip.size,体型大小,Fish size
 encyclopedia.tooltip.price,鱼的售价（图鉴记录历史最高成交价）,Fish price (highest recorded in the encyclopedia)
 encyclopedia.tooltip.tag,鱼的标签，影响顾客的购买偏好,"Fish tags, which affect customer preferences"
 encyclopedia.tooltip.area,鱼出没的水域区域,Water area where this fish appears
