@@ -13,6 +13,12 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_shopui")
 
+[node name="ShopWarehouseAnchor" type="Marker2D" parent="."]
+position = Vector2(120, 204)
+
+[node name="KeepNetAnchor" type="Marker2D" parent="."]
+position = Vector2(49, 161)
+
 [node name="PricePanel" type="Panel" parent="." unique_id=1627514603]
 visible = false
 layout_mode = 1

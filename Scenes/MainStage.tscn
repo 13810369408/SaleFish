@@ -56,7 +56,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("6_8ie50")
 
 [node name="WarehouseAnchor" type="Marker2D" parent="." unique_id=827364512]
-position = Vector2(314, -364)
+position = Vector2(-364, -254)
 
 [node name="FishKeep" type="Sprite2D" parent="." unique_id=436649623]
 position = Vector2(45, 94)

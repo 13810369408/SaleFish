@@ -20,11 +20,20 @@ public sealed partial class ShopUi : Control
     /// <summary>价格板里的一行（鱼种）：名字 + 图鉴里的历史最高成交价（没卖过 = null）。</summary>
     public readonly record struct PriceRow(long FishId, string Name, int? HistoricalPrice);
 
-    /// <summary>准备开店时「仓库」面板左上角的屏幕位置（UI/Hud 本地坐标）。在 ShopUi 检查器里直接填/调。</summary>
-    [Export] public Vector2 ShopWarehousePanelPosition = new(120f, 204f);
+    /// <summary>准备开店时「仓库」面板左上角位置的标记节点路径（场景里拖这个 Marker2D 即可）。</summary>
+    [Export] public NodePath? ShopWarehouseAnchorPath = new("ShopWarehouseAnchor");
 
-    /// <summary>准备开店时「鱼护」面板左上角的屏幕位置（UI/Hud 本地坐标）。与钓鱼区的鱼护位置（MainStage 锚点）分开。</summary>
-    [Export] public Vector2 KeepNetPanelPosition = new(49f, 161f);
+    /// <summary>准备开店时「鱼护」面板左上角位置的标记节点路径（与钓鱼区鱼护位置 MainStage 锚点分开）。</summary>
+    [Export] public NodePath? KeepNetAnchorPath = new("KeepNetAnchor");
+
+    private Marker2D? _shopWarehouseAnchor;
+    private Marker2D? _keepNetAnchor;
+
+    /// <summary>准备开店时「仓库」面板左上角的屏幕位置（读标记节点 <c>ShopWarehouseAnchor</c>）。</summary>
+    public Vector2 ShopWarehousePanelPosition => _shopWarehouseAnchor?.Position ?? Vector2.Zero;
+
+    /// <summary>准备开店时「鱼护」面板左上角的屏幕位置（读标记节点 <c>KeepNetAnchor</c>）。</summary>
+    public Vector2 KeepNetPanelPosition => _keepNetAnchor?.Position ?? Vector2.Zero;
 
     private Panel _pricePanel = null!;
     private VBoxContainer _priceRows = null!;
@@ -63,6 +72,9 @@ public sealed partial class ShopUi : Control
 
     public override void _Ready()
     {
+        _shopWarehouseAnchor = GetNodeOrNull<Marker2D>(ShopWarehouseAnchorPath);
+        _keepNetAnchor = GetNodeOrNull<Marker2D>(KeepNetAnchorPath);
+
         _pricePanel = GetNode<Panel>("PricePanel");
         _priceRows = GetNode<VBoxContainer>("PricePanel/VBox/Scroll/Rows");
         _resultPanel = GetNode<Panel>("ResultPanel");
