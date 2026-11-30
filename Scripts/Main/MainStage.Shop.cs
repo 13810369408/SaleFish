@@ -196,36 +196,35 @@ public sealed partial class MainStage
         _status.Text = Localizer.T("shop.put_all.done");
     }
 
-    /// <summary>把 keep 里的物品逐个（不旋转、逐行找空位）搬进 warehouse；搬不动的留在 keep。返回成功搬入的条数。</summary>
+    /// <summary>把 keep 里的物品逐个（不旋转、逐行找空位）搬进 warehouse；搬不动的留在 keep。返回成功搬入的条数。
+    /// 顺序很重要：先**只读**判定仓库空位，再「先从鱼护移除、后放进仓库」——因为 TryPlace 会改写 item.Origin
+    /// 成仓库坐标，若先放后移，RemoveItem 会按错坐标释放，鱼护原格残留引用（之后拿回原位会顶出一条一样的鱼）。</summary>
     internal static int AutoPlaceFromKeep(SpatialInventory keep, SpatialInventory warehouse)
     {
         var moved = 0;
         foreach (var item in keep.PlacedItems.ToList())   // 快照：移除会改集合
         {
-            if (TryPlaceEmpty(warehouse, item))
-            {
-                keep.RemoveItem(item);
-                moved++;
-            }
+            var anchor = FindEmptyAnchor(warehouse, item.Shape);
+            if (anchor == null) continue;                  // 放不下，留在鱼护
+            keep.RemoveItem(item);                          // 先按鱼护里的 Origin 释放
+            warehouse.TryPlace(item, anchor.Value);         // 再放进仓库
+            moved++;
         }
         return moved;
     }
 
-    /// <summary>在不旋转的前提下，按「从上到下、每行从左到右」找第一个空格子放进去；找不到返回 false（不做任何改动）。</summary>
-    private static bool TryPlaceEmpty(SpatialInventory warehouse, InventoryItem item)
+    /// <summary>在不旋转的前提下，按「从上到下、每行从左到右」找第一个空格子；找不到返回 null（只读，不改任何状态）。</summary>
+    private static Vector2I? FindEmptyAnchor(SpatialInventory warehouse, PlacementShape shape)
     {
         var size = warehouse.Size;
         for (var y = 0; y < size.Y; y++)
         for (var x = 0; x < size.X; x++)
         {
             var anchor = new Vector2I(x, y);
-            if (warehouse.GetPlaceOutcome(item.Shape, anchor) == PlaceOutcome.Success)
-            {
-                warehouse.TryPlace(item, anchor);
-                return true;
-            }
+            if (warehouse.GetPlaceOutcome(shape, anchor) == PlaceOutcome.Success)
+                return anchor;
         }
-        return false;
+        return null;
     }
 
     /// <summary>价格面板的行：仓库里出现过的每种鱼一行（含图鉴历史最高成交价）。</summary>

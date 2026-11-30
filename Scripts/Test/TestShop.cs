@@ -187,6 +187,7 @@ public sealed partial class TestShop : Node
         Check("一键放入：小鱼进了仓库 (2,2)", wh.GetItemAt(new Vector2I(2, 2)) == small);
         Check("一键放入：大鱼仍留在鱼护", keep.PlacedItems.Contains(big));
         Check("一键放入：小鱼已离开鱼护", !keep.PlacedItems.Contains(small));
+        Check("一键放入：鱼护原占位 (2,0) 已释放（不再残留引用）", keep.GetItemAt(new Vector2I(2, 0)) == null);
     }
 
     // ---------- 3. 主关卡端到端 ----------
