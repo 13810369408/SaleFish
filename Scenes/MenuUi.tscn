@@ -14,6 +14,8 @@
 [ext_resource type="Resource" uid="uid://bk3scar8ap1w4" path="res://Data/Fishing/Fish/YellowBoxfish.tres" id="12_boxfish"]
 [ext_resource type="Resource" uid="uid://caombhfdo73f7" path="res://Data/Fishing/Fish/MolaMola.tres" id="13_sunfish"]
 [ext_resource type="PackedScene" uid="uid://dlh4ch3fgmst1" path="res://Scenes/SettingsUi.tscn" id="14_setui"]
+[ext_resource type="Script" path="res://Scripts/View/TooltipTrigger.cs" id="15_ttrig"]
+[ext_resource type="PackedScene" path="res://Scenes/Tooltip.tscn" id="16_tooltip"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Backdrop"]
 bg_color = Color(0.6549, 0.5294, 0.3725, 1)
@@ -103,7 +105,6 @@ script = ExtResource("3_loc")
 LocalizationKey = "menu.button.menu"
 
 [node name="MenuPanel" type="Control" parent="." unique_id=1636039699]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -285,7 +286,7 @@ offset_left = 278.0
 offset_top = 380.0
 offset_right = 524.0
 offset_bottom = 440.0
-mouse_filter = 2
+tooltip_text = "文字"
 theme_override_styles/panel = SubResource("StyleBoxFlat_InfoRow")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MenuPanel/Center/Book/LeftPage/PriceRow" unique_id=1465044686]
@@ -948,6 +949,174 @@ text = "关闭"
 [node name="LocalizedText" type="Node" parent="MenuPanel/SettingsPanel/SettingsCenter/SettingsBox/VBox/CloseButton" unique_id=434977144]
 script = ExtResource("3_loc")
 LocalizationKey = "menu.slot.close"
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/SizeRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.size"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/PriceRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.price"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/TagRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.tag"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/AreaRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.area"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/DeapthRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.depth"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/HookRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.hook"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/LeftPage/LureRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.lure"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/SizeRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.size"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/PriceRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.price"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/TagRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.tag"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/AreaRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.area"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/DeapthRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.depth"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/HookRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.hook"
+TooltipDelay = 0.5
+
+[node name="TooltipTrigger" type="Control" parent="MenuPanel/Center/Book/RightPage/LureRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_ttrig")
+TooltipPrefab = ExtResource("16_tooltip")
+TooltipKey = "encyclopedia.tooltip.lure"
+TooltipDelay = 0.5
 
 [connection signal="pressed" from="MenuButton" to="MenuPanel" method="ToggleMenu"]
 [connection signal="pressed" from="MenuPanel/Center/Book/MenuButtons/ContinueButton" to="MenuPanel" method="CloseMenu"]
