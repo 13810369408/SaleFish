@@ -136,29 +136,33 @@ public sealed partial class MainStage
         if (_shopWarehouse != null && IsInstanceValid(_shopWarehouse))
         {
             _shopWarehouse.SetForcedPosition(pos?.ShopWarehousePanelPosition);
+            _shopWarehouse.SetCellSizeOverride(pos?.CellSize);
             _shopWarehouse.Open();
         }
         if (FishKeepButton is { } keep && IsInstanceValid(keep))
         {
             keep.SetForcedPosition(pos?.KeepNetPanelPosition);
+            keep.SetCellSizeOverride(pos?.CellSize);
             keep.Open();
         }
         _shopUi?.OpenPriceBoard(BuildPriceRows());
         LockShopPanels(true);
     }
 
-    /// <summary>关闭开店页面（离开准备开店/开始卖鱼时程序调用）：关面板 + 解锁 + 取消强制定位。</summary>
+    /// <summary>关闭开店页面（离开准备开店/开始卖鱼时程序调用）：关面板 + 解锁 + 取消强制位置/格大小。</summary>
     private void CloseShopPage()
     {
         if (_shopWarehouse != null && IsInstanceValid(_shopWarehouse))
         {
             _shopWarehouse.Close();
             _shopWarehouse.SetForcedPosition(null);
+            _shopWarehouse.SetCellSizeOverride(null);
         }
         if (FishKeepButton is { } keep && IsInstanceValid(keep))
         {
             keep.Close();
             keep.SetForcedPosition(null);
+            keep.SetCellSizeOverride(null);
         }
         _shopUi?.ClosePriceBoard();
         LockShopPanels(false);

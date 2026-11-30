@@ -108,6 +108,14 @@ public sealed partial class TestShop : Node
     private void TestStorageOptions()
     {
         Check("StorageTypeDef.CanDrag 默认 false（不可拖）", !new StorageTypeDef().CanDrag);
+
+        // 格大小解析：外部覆写（>0）优先，否则用 StorageTypeDef.CellSize
+        var sized = new StorageTypeDef { CellSize = 84 };
+        Check("ResolveCellSize(null) → 用 StorageTypeDef.CellSize", sized.ResolveCellSize(null) == 84);
+        Check("ResolveCellSize(0) → 用 StorageTypeDef.CellSize（0 视为未覆写）", sized.ResolveCellSize(0) == 84);
+        Check("ResolveCellSize(52) → 用外部覆写", sized.ResolveCellSize(52) == 52);
+        Check("ShopUi.CellSize 默认 0（不覆写）", new ShopUi().CellSize == 0);
+
         var warehouseDef = ResourceLoader.Load<StorageTypeDef>("res://Data/Inventory/Storage/Warehouse1.tres");
         var keepDef = ResourceLoader.Load<StorageTypeDef>("res://Data/Inventory/Storage/MainBag.tres");
         Check("鱼店仓库：CanDrag = false（面板固定）", warehouseDef != null && !warehouseDef.CanDrag);

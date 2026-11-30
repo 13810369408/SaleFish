@@ -43,6 +43,9 @@ public sealed partial class WarehouseButton : Sprite2D
     /// 且**不写 <see cref="_lastOpenPos"/>**——这样不会污染钓鱼区自己的拖拽记忆位置。</summary>
     private Vector2? _forcedPosition;
 
+    /// <summary>格大小覆写（准备开店由 ShopUi 指定）：null/0 = 用 StorageDef.CellSize；&gt;0 = 用它。</summary>
+    private int? _cellSizeOverride;
+
     /// <summary>锚点推导的「打开中心」兜底（UI 宿主本地坐标）：在 _Ready（相机休息位）预计算并缓存——
     /// 避免钓上自动开仓时相机正随鱼钩走远，把世界锚点经当前画布变换映射到屏幕外（仓库偏到最左边）。
     /// 拖拽/关闭后由 _lastOpenPos 接管，此值只在首次打开（无已记住位置）时兜底。</summary>
@@ -85,6 +88,9 @@ public sealed partial class WarehouseButton : Sprite2D
     /// <summary>强制定位（准备开店阶段由 ShopUi 指定面板位置）：传 null 取消。
     /// 强制期间打开/关闭都用该位置，且不改动拖拽记忆 <c>_lastOpenPos</c>。</summary>
     public void SetForcedPosition(Vector2? position) => _forcedPosition = position;
+
+    /// <summary>格大小覆写（准备开店由 ShopUi 指定）：传 null 取消。生效于下次 Open。</summary>
+    public void SetCellSizeOverride(int? cellSize) => _cellSizeOverride = cellSize;
 
     private void Register()
     {
@@ -153,9 +159,11 @@ public sealed partial class WarehouseButton : Sprite2D
         }
         if (IsOpen) return;   // 已打开：幂等，不做任何事
 
+        var cell = _storageDef.ResolveCellSize(_cellSizeOverride);
+
         if (_view == null || !GodotObject.IsInstanceValid(_view))
         {
-            _view = InventoryView.CreateStorage(_uiHost, _storageDef, Vector2.Zero);
+            _view = InventoryView.CreateStorage(_uiHost, _storageDef, Vector2.Zero, cell);
             if (_view == null)
             {
                 // InventoryView.CreateStorage 已打印具体错误（ValidPattern 为空等）
@@ -166,6 +174,11 @@ public sealed partial class WarehouseButton : Sprite2D
             _view.OwnerButton = this;                 // 外部点击关仓据此找到「所属按钮」
             _view.Moved -= OnViewMoved;               // 防御：池化复用可能带旧订阅，先摘再加
             _view.Moved += OnViewMoved;
+        }
+        else if (_view.CellSize != cell)
+        {
+            _view.ChangeCellSize(cell, _storageDef);   // 格大小变了：保留内容，只改像素缩放
+            _view.Show();
         }
         else
         {

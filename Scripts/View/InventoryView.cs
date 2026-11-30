@@ -108,8 +108,9 @@ public sealed partial class InventoryView : Control
     /// 输入由全局「手」（HeldItemController autoload）统一接管，无需再挂每仓库控制器。
     /// 视图节点从全局对象池取（key=storageDef）——同一配置的仓库反复创建/清除会复用同一实例；
     /// 图案无效（ValidPattern 为空）时不生成：报错并返回 null。
+    /// <paramref name="cellSize"/> 为格大小覆写（null = 用 storageDef.CellSize），见 <see cref="StorageTypeDef.ResolveCellSize"/>。
     /// </summary>
-    public static InventoryView? CreateStorage(Control parent, StorageTypeDef storageDef, Vector2 position)
+    public static InventoryView? CreateStorage(Control parent, StorageTypeDef storageDef, Vector2 position, int? cellSize = null)
     {
         var space = storageDef.ToSpace();
         if (space == null)
@@ -118,15 +119,17 @@ public sealed partial class InventoryView : Control
             return null;
         }
 
+        var cell = storageDef.ResolveCellSize(cellSize);
+
         var pool = ObjectPool.Instance;
         var view = pool != null ? pool.Get(storageDef, static () => new InventoryView())
                                 : new InventoryView();
         parent.AddChild(view);
         view.Position = position;
-        view.Size = (Vector2)(space.Size * storageDef.CellSize);   // 仓库网格左上角 = 视图左上角（GridOffset=0）
+        view.Size = (Vector2)(space.Size * cell);   // 仓库网格左上角 = 视图左上角（GridOffset=0）
 
         var inventory = new SpatialInventory(space);
-        view.Setup(inventory, cellSize: storageDef.CellSize,
+        view.Setup(inventory, cellSize: cell,
             gridOffset: Vector2I.Zero, storageLook: storageDef);
         return view;
     }
@@ -286,6 +289,19 @@ public sealed partial class InventoryView : Control
     {
         _locked = locked;
         if (_closeButton != null) _closeButton.Visible = !locked;
+    }
+
+    /// <summary>运行时改格大小（准备开店等界面用）：**保留内容**，只改像素缩放——改 CellSize、重铺关闭按钮、
+    /// 重算尺寸（先格子区、有背景盒再扩到背景盒）并重绘。数据层（格子坐标）不变。</summary>
+    public void ChangeCellSize(int cellSize, StorageTypeDef? storageLook)
+    {
+        CellSize = cellSize;
+        _storageLook = storageLook;
+        _canDrag = storageLook?.CanDrag ?? false;
+        SyncCloseButton(storageLook);
+        Size = (Vector2)(Inventory.Size * cellSize);   // 先按格子区
+        if (storageLook != null) ExpandToBackground(storageLook);   // 有背景盒则扩到背景盒
+        QueueRedraw();
     }
 
     /// <summary>像素坐标（视图本地）→ 格子坐标（不裁剪，允许负数与越界值，由容器判定）。</summary>

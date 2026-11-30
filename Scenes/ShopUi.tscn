@@ -13,24 +13,25 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_shopui")
 
-[node name="ShopWarehouseAnchor" type="Marker2D" parent="."]
-position = Vector2(120, 204)
+[node name="ShopWarehouseAnchor" type="Marker2D" parent="." unique_id=1154710794]
+position = Vector2(96, 191)
 
-[node name="KeepNetAnchor" type="Marker2D" parent="."]
-position = Vector2(49, 161)
+[node name="KeepNetAnchor" type="Marker2D" parent="." unique_id=553803339]
+position = Vector2(801, 174)
 
 [node name="PricePanel" type="Panel" parent="." unique_id=1627514603]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 40.0
-offset_top = -360.0
-offset_right = 900.0
-offset_bottom = 360.0
+offset_left = 419.0
+offset_top = -336.0
+offset_right = 919.0
+offset_bottom = 384.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="PricePanel" unique_id=1377630573]
 layout_mode = 1
@@ -88,6 +89,8 @@ offset_left = -470.0
 offset_top = -400.0
 offset_right = 470.0
 offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="ResultPanel" unique_id=256035110]
 layout_mode = 1

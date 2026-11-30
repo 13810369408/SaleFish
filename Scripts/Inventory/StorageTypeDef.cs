@@ -71,4 +71,9 @@ public sealed partial class StorageTypeDef : Resource
     /// <summary>转换为数据层空间；ValidPattern 为空时返回 null（不生成，由调用方决定回退或提示配置错误）。</summary>
     public StorageSpace? ToSpace() =>
         ValidPattern.Length > 0 ? StorageSpace.FromPattern(ValidPattern) : null;
+
+    /// <summary>解析实际格大小：外部覆写（&gt;0）优先，否则用本定义的 <see cref="CellSize"/>。
+    /// 统一入口——准备开店等界面传自己的 CellSize 覆写，其余地方传 null 即回退到本定义。</summary>
+    public int ResolveCellSize(int? externalOverride) =>
+        externalOverride is > 0 ? externalOverride.Value : CellSize;
 }

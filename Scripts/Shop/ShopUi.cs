@@ -26,6 +26,9 @@ public sealed partial class ShopUi : Control
     /// <summary>准备开店时「鱼护」面板左上角位置的标记节点路径（与钓鱼区鱼护位置 MainStage 锚点分开）。</summary>
     [Export] public NodePath? KeepNetAnchorPath = new("KeepNetAnchor");
 
+    /// <summary>本界面（准备开店）使用的格大小覆写：0 = 不覆写（用各仓库 StorageTypeDef.CellSize）；&gt;0 = 用这个值。</summary>
+    [Export] public int CellSize;
+
     private Marker2D? _shopWarehouseAnchor;
     private Marker2D? _keepNetAnchor;
 
